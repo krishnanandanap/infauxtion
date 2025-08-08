@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Decisions Academy - Learn Through Humor</title>
+    <meta name="description" content="Learn disease prevention through satirical scenarios. Educational website that teaches health safety through humor.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #333;
+        }
+
+        /* Scenarios Grid */
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .scenario-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+        }
+
+        .scenario-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .scenario-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #333;
+        }
+
+        .scenario-description {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .choice-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .choice-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .bad-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .bad-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .good-btn {
+            background: linear-gradient(135deg, #51cf66, #40c057);
+            color: white;
+        }
+
+        .good-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(81, 207, 102, 0.4);
+        }
+
+        .result-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .result-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .result-popup h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .close-popup {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* Stats Panel */
+        .stats-panel {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.5rem 0;
+        }
+
+        .stat-number {
+            background: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* About Page */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Leaderboard */
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .leaderboard-table th {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .scenarios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-panel {
+                position: static;
+                margin: 1rem 0;
+            }
+
+            .choice-buttons {
+                flex-direction: column;
+            }
+
+            .choice-btn {
+                max-width: none;
+            }
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 1500;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">🏥 Health Decisions Academy</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')" class="active">Home</a></li>
+                <li><a href="#" onclick="showPage('scenarios')">Scenarios</a></li>
+                <li><a href="#" onclick="showPage('leaderboard')">Leaderboard</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Stats Panel -->
+    <div class="stats-panel">
+        <h4>Your Progress</h4>
+        <div class="stat-item">
+            <span>Smart Choices:</span>
+            <span class="stat-number" id="goodCount">0</span>
+        </div>
+        <div class="stat-item">
+            <span>Oops Moments:</span>
+            <span class="stat-number" id="badCount">0</span>
+        </div>
+        <div class="stat-item">
+            <span>Accuracy:</span>
+            <span class="stat-number" id="accuracy">100%</span>
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <!-- Home Page -->
+            <div id="home" class="page-section active">
+                <div class="hero">
+                    <h1>Learn Health Through Humor</h1>
+                    <p>Discover the consequences of terrible health decisions in a fun, educational way!</p>
+                    <a href="#" onclick="showPage('scenarios')" class="cta-button">Start Learning</a>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎭</div>
+                        <h3>Satirical Learning</h3>
+                        <p>Learn through exaggerated scenarios that make health education memorable</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧠</div>
+                        <h3>Real Education</h3>
+                        <p>Every joke comes with genuine health facts and prevention tips</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Track Progress</h3>
+                        <p>Monitor your learning journey and see how smart your choices are</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenarios Page -->
+            <div id="scenarios" class="page-section">
+                <h2 class="section-title">Health Decision Scenarios</h2>
+                <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+                    Choose wisely! Each scenario teaches important health lessons through humor.
+                </p>
+
+                <div class="scenarios-grid">
+                    <!-- Rabies Scenario -->
+                    <div class="scenario-card">
+                        <div class="scenario-icon">🐕</div>
+                        <h3 class="scenario-title">The Aggressive Stray</h3>
+                        <p class="scenario-description">
+                            You encounter a stray dog acting aggressively and foaming at the mouth. 
+                            It looks like it needs help...
+                        </p>
+                        <div class="choice-buttons">
+                            <button class="choice-btn bad-btn" onclick="makeChoice('rabies', false)">
+                                Pet the Dog 🤗
+                            </button>
+                            <button class="choice-btn good-btn" onclick="makeChoice('rabies', true)">
+                                Call Authorities 📞
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Food Safety Scenario -->
+                    <div class="scenario-card">
+                        <div class="scenario-icon">🍗</div>
+                        <h3 class="scenario-title">The Forgotten Chicken</h3>
+                        <p class="scenario-description">
+                            You left cooked chicken on the counter for 8 hours. 
+                            It looks fine and you're really hungry...
+                        </p>
+                        <div class="choice-buttons">
+                            <button class="choice-btn bad-btn" onclick="makeChoice('food', false)">
+                                Eat It Anyway 😋
+                            </button>
+                            <button class="choice-btn good-btn" onclick="makeChoice('food', true)">
+                                Throw It Out 🗑️
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sun Safety Scenario -->
+                    <div class="scenario-card">
+                        <div class="scenario-icon">☀️</div>
+                        <h3 class="scenario-title">Beach Day Preparation</h3>
+                        <p class="scenario-description">
+                            Perfect sunny day! You want that golden tan. 
+                            Someone suggests using baby oil for faster results...
+                        </p>
+                        <div class="choice-buttons">
+                            <button class="choice-btn bad-btn" onclick="makeChoice('sun', false)">
+                                Use Baby Oil 🛢️
+                            </button>
+                            <button class="choice-btn good-btn" onclick="makeChoice('sun', true)">
+                                Use SPF 30+ 🧴
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hand Hygiene Scenario -->
+                    <div class="scenario-card">
+                        <div class="scenario-icon">🦠</div>
+                        <h3 class="scenario-title">Public Restroom Exit</h3>
+                        <p class="scenario-description">
+                            You're leaving a busy public restroom. The sink area is crowded 
+                            and you're in a hurry...
+                        </p>
+                        <div class="choice-buttons">
+                            <button class="choice-btn bad-btn" onclick="makeChoice('hygiene', false)">
+                                Skip Washing 🏃‍♂️
+                            </button>
+                            <button class="choice-btn good-btn" onclick="makeChoice('hygiene', true)">
+                                Wash Hands 🧼
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Page -->
+            <div id="leaderboard" class="page-section">
+                <h2 class="section-title">Smart Decision Leaderboard</h2>
+                <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+                    See how your health decision-making skills compare!
+                </p>
+
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Smart Choices</th>
+                            <th>Total Scenarios</th>
+                            <th>Accuracy</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <tr>
+                            <td>1</td>
+                            <td>Health Guru</td>
+                            <td>47</td>
+                            <td>50</td>
+                            <td>94%</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Safety First</td>
+                            <td>38</td>
+                            <td>42</td>
+                            <td>90%</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Wise Owl</td>
+                            <td>33</td>
+                            <td>38</td>
+                            <td>87%</td>
+                        </tr>
+                        <tr style="background: #e3f2fd;">
+                            <td>4</td>
+                            <td><strong>You</strong></td>
+                            <td id="your-good">0</td>
+                            <td id="your-total">0</td>
+                            <td id="your-accuracy">100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- About Page -->
+            <div id="about" class="page-section">
+                <h2 class="section-title">About Health Decisions Academy</h2>
+                
+                <div style="text-align: center; margin: 2rem 0;">
+                    <p style="font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto;">
+                        We believe learning about health doesn't have to be boring! Our satirical approach 
+                        uses humor to make important health lessons memorable and engaging.
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>Make health education accessible and memorable through interactive scenarios</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔬</div>
+                        <h3>Evidence-Based</h3>
+                        <p>All health information is based on current medical guidelines and research</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌟</div>
+                        <h3>Fun Learning</h3>
+                        <p>Proven educational techniques wrapped in entertaining, memorable experiences</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Accessible</h3>
+                        <p>Works on all devices, free to use, no registration required</p>
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 2rem; border-radius: 10px; margin: 2rem 0; text-align: center;">
+                    <h3>Disclaimer</h3>
+                    <p>This website is for educational purposes only. Always consult healthcare professionals for medical advice. 
+                    The scenarios presented use exaggeration and humor to illustrate important health concepts.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Result Popup -->
+    <div class="overlay" onclick="closePopup()"></div>
+    <div class="result-popup" id="resultPopup">
+        <h3 id="resultTitle"></h3>
+        <p id="resultMessage"></p>
+        <div id="resultLesson" style="margin: 1rem 0; padding: 1rem; background: #f8f9fa; border-radius: 8px;"></div>
+        <button class="close-popup" onclick="closePopup()">Continue Learning</button>
+    </div>
+
+    <script>
+        // Game State
+        let stats = {
+            goodChoices: 0,
+            badChoices: 0
+        };
+
+        // Scenario Data
+        const scenarios = {
+            rabies: {
+                bad: {
+                    title: "💀 Rabies Acquired!",
+                    message: "Congratulations! You've just contracted one of the deadliest diseases known to humanity!",
+                    lesson: "Reality Check: Rabies is 99.9% fatal once symptoms appear. Never approach aggressive or sick-looking animals. If bitten by any unknown animal, seek immediate medical attention - post-exposure treatment is nearly 100% effective when given promptly!"
+                },
+                good: {
+                    title: "🎉 Smart Choice!",
+                    message: "You've successfully avoided a potentially fatal disease!",
+                    lesson: "Excellent decision! Animal control professionals have the proper equipment and training to handle potentially rabid animals safely. You protected yourself and helped ensure the animal gets appropriate care."
+                }
+            },
+            food: {
+                bad: {
+                    title: "🤢 Food Poisoning Champion!",
+                    message: "You've unlocked the 'Bathroom Marathon' achievement!",
+                    lesson: "Reality Check: Food left at room temperature for more than 2 hours (1 hour if temperature is above 90°F) can harbor dangerous bacteria like Salmonella and E. coli. When in doubt, throw it out - no meal is worth days of illness!"
+                },
+                good: {
+                    title: "✅ Food Safety Expert!",
+                    message: "Your stomach and your future self thank you!",
+                    lesson: "Perfect choice! Food safety isn't worth risking. Cook poultry to 165°F, refrigerate leftovers within 2 hours, and trust your instincts when something doesn't seem right."
+                }
+            },
+            sun: {
+                bad: {
+                    title: "🦞 Human Lobster Status Achieved!",
+                    message: "You're now cosplaying as a lobster! Hope the tan was worth the skin damage!",
+                    lesson: "Reality Check: Severe sunburns significantly increase skin cancer risk and cause premature aging. Baby oil actually amplifies UV rays! Use broad-spectrum SPF 30+ sunscreen, reapply every 2 hours, and seek shade during peak hours (10am-4pm)."
+                },
+                good: {
+                    title: "🛡️ Sun Safety Pro!",
+                    message: "Your skin will thank you for years to come!",
+                    lesson: "Excellent choice! Proper sun protection prevents skin cancer, premature aging, and painful burns. A good tan isn't worth skin damage - embrace your natural skin tone and stay protected!"
+                }
+            },
+            hygiene: {
+                bad: {
+                    title: "🦠 Germ Collector Extraordinaire!",
+                    message: "You're now a walking petri dish of interesting microorganisms!",
+                    lesson: "Reality Check: Hand washing is one of the most effective ways to prevent illness. Public restrooms harbor countless germs. Wash hands with soap for at least 20 seconds, especially after using the bathroom and before eating."
+                },
+                good: {
+                    title: "🧼 Hygiene Hero!",
+                    message: "You've prevented countless potential infections!",
+                    lesson: "Perfect choice! Hand washing prevents the spread of respiratory infections, stomach bugs, and many other illnesses. It's a simple action with huge health benefits for you and everyone around you."
+                }
+            }
+        };
+
+        // Load saved stats
+        function loadStats() {
+            const saved = localStorage.getItem('healthAcademyStats');
+            if (saved) {
+                stats = JSON.parse(saved);
+                updateStatsDisplay();
+            }
+        }
+
+        // Save stats
+        function saveStats() {
+            localStorage.setItem('healthAcademyStats', JSON.stringify(stats));
+        }
+
+        // Update stats display
+        function updateStatsDisplay() {
+            document.getElementById('goodCount').textContent = stats.goodChoices;
+            document.getElementById('badCount').textContent = stats.badChoices;
+            
+            const total = stats.goodChoices + stats.badChoices;
+            const accuracy = total > 0 ? Math.round((stats.goodChoices / total) * 100) : 100;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+            
+            // Update leaderboard
+            document.getElementById('your-good').textContent = stats.goodChoices;
+            document.getElementById('your-total').textContent = total;
+            document.getElementById('your-accuracy').textContent = accuracy + '%';
+        }
+
+        // Make choice
+        function makeChoice(scenario, isGood) {
+            if (isGood) {
+                stats.goodChoices++;
+            } else {
+                stats.badChoices++;
+            }
+            
+            saveStats();
+            updateStatsDisplay();
+            showResult(scenario, isGood);
+        }
+
+        // Show result popup
+        function showResult(scenario, isGood) {
+            const data = scenarios[scenario][isGood ? 'good' : 'bad'];
+            
+            document.getElementById('resultTitle').textContent = data.title;
+            document.getElementById('resultMessage').textContent = data.message;
+            document.getElementById('resultLesson').textContent = data.lesson;
+            
+            document.querySelector('.overlay').classList.add('show');
+            document.getElementById('resultPopup').classList.add('show');
+        }
+
+        // Close popup
+        function closePopup() {
+            document.querySelector('.overlay').classList.remove('show');
+            document.getElementById('resultPopup').classList.remove('show');
+        }
+
+        // Show page
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStats();
+            updateStatsDisplay();
+        });
+    </script>
+</body>
+</html>
